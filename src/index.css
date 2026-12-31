@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-app: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #f1f5f9;
+    --bg-canvas: #f1f5f9;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --dot-color: #cbd5e1;
+  }
+
+  .dark {
+    --bg-app: #0b0f17;
+    --bg-surface: #111827;
+    --bg-surface-elevated: #1e293b;
+    --bg-canvas: #0b0f17;
+    --border-subtle: #1f2937;
+    --border-strong: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --dot-color: #243044;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* React Flow visual overrides */
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__controls {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.react-flow__controls-button {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  fill: var(--text-secondary) !important;
+  color: var(--text-secondary) !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-surface-elevated) !important;
+  fill: var(--text-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__minimap {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  overflow: hidden;
+}
+
+.react-flow__selection {
+  background: rgba(56, 189, 248, 0.08) !important;
+  border: 1px dashed rgba(56, 189, 248, 0.7) !important;
+}
+
+.react-flow__node {
+  outline: none;
+}
+
+/* Connection handles - subtle until node hover or dragging connection */
+.arch-handle {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 9999px !important;
+  background: var(--bg-surface) !important;
+  border: 2px solid var(--accent) !important;
+  opacity: 0;
+  transition: opacity 0.14s ease, transform 0.14s ease, background-color 0.14s ease;
+  z-index: 20;
+}
+
+.react-flow__node:hover .arch-handle,
+.react-flow__node.selected .arch-handle,
+.react-flow__connection-in-progress .arch-handle,
+.arch-handle.connectingto,
+.arch-handle:hover {
+  opacity: 1;
+}
+
+.arch-handle:hover {
+  background: var(--accent) !important;
+  transform: scale(1.25);
+}
+
+/* When connecting, always show target handles gently */
+.is-connecting .arch-handle {
+  opacity: 0.75;
+}
+
+/* Animated dashed data-flow edges */
+@keyframes flowDashForward {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flowDashReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 24;
+  }
+}
+
+.edge-dash-animated-forward {
+  animation-name: flowDashForward;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.edge-dash-animated-reverse {
+  animation-name: flowDashReverse;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Respect reduced motion unless user explicitly overrides with play */
+@media (prefers-reduced-motion: reduce) {
+  .respect-reduced-motion .edge-dash-animated-forward,
+  .respect-reduced-motion .edge-dash-animated-reverse {
+    animation: none !important;
+  }
+}
+
+/* Resizer styling */
+.react-flow__resize-control.handle {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 2px !important;
+  border: 1.5px solid var(--accent) !important;
+  background: var(--bg-surface) !important;
+}
+
+.react-flow__resize-control.line {
+  border-color: var(--accent) !important;
+  border-width: 1px !important;
+  opacity: 0.7;
+}
+
+/* Hide scrollbars inside compact horizontal toolbar */
+header::-webkit-scrollbar {
+  height: 0;
+}
