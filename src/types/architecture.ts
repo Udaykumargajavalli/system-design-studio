@@ -6,12 +6,19 @@ export type NodeKind = 'component' | 'boundary' | 'shape' | 'text' | 'sticky';
 
 export type ShapeType =
   | 'rectangle'
+  | 'square'
   | 'rounded'
   | 'circle'
+  | 'ellipse'
   | 'diamond'
   | 'cylinder'
   | 'cloud'
   | 'arrow'
+  | 'user'
+  | 'mobile'
+  | 'browser'
+  | 'cart'
+  | 'message'
   | 'container';
 
 export type BorderStyleType = 'solid' | 'dashed' | 'dotted' | 'none';
@@ -28,6 +35,7 @@ export type SymbolCategoryId =
   | 'ml'
   | 'genai'
   | 'observability'
+  | 'apps'
   | 'boundaries'
   | 'shapes'
   | 'custom';

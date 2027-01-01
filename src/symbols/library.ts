@@ -12,6 +12,7 @@ export const SYMBOL_CATEGORIES: SymbolCategory[] = [
   { id: 'ml', label: 'Machine Learning', defaultColor: '#a855f7' },
   { id: 'genai', label: 'Generative AI & RAG', defaultColor: '#ec4899' },
   { id: 'observability', label: 'Observability', defaultColor: '#14b8a6' },
+  { id: 'apps', label: 'Apps, Social & E-commerce', defaultColor: '#0ea5e9' },
   { id: 'boundaries', label: 'Architecture Boundaries', defaultColor: '#64748b' },
   { id: 'shapes', label: 'Generic Shapes', defaultColor: '#94a3b8' },
   { id: 'custom', label: 'Custom Symbols', defaultColor: '#38bdf8' },
@@ -20,6 +21,7 @@ export const SYMBOL_CATEGORIES: SymbolCategory[] = [
 export const BUILTIN_SYMBOLS: SymbolDefinition[] = [
   // ================= GENERAL INFRASTRUCTURE =================
   { id: 'gen-user', name: 'User', category: 'general', kind: 'component', icon: 'User', color: '#38bdf8', description: 'End user / actor', tags: ['actor', 'person', 'end user'] },
+  { id: 'gen-user-group', name: 'User Group', category: 'general', kind: 'component', icon: 'Users', color: '#a855f7', description: 'Multiple users / team', tags: ['users', 'group', 'team', 'actors', 'audience'] },
   { id: 'gen-mobile', name: 'Mobile App', category: 'general', kind: 'component', icon: 'Smartphone', color: '#38bdf8', description: 'iOS / Android client', tags: ['ios', 'android', 'app'] },
   { id: 'gen-web', name: 'Web Application', category: 'general', kind: 'component', icon: 'Globe', color: '#38bdf8', description: 'Browser SPA / web client', tags: ['browser', 'frontend', 'react'] },
   { id: 'gen-client', name: 'Client', category: 'general', kind: 'component', icon: 'Monitor', color: '#38bdf8', description: 'Desktop or API client', tags: ['frontend', 'consumer'] },
@@ -35,6 +37,7 @@ export const BUILTIN_SYMBOLS: SymbolDefinition[] = [
   { id: 'gen-dns', name: 'DNS', category: 'general', kind: 'component', icon: 'Compass', color: '#0ea5e9', description: 'Domain name resolution', tags: ['route53', 'domain', 'nameserver'] },
   { id: 'gen-firewall', name: 'Firewall / WAF', category: 'general', kind: 'component', icon: 'Shield', color: '#f43f5e', description: 'Network & app security', tags: ['waf', 'security', 'ddos'] },
   { id: 'gen-service-disc', name: 'Service Discovery', category: 'general', kind: 'component', icon: 'Radar', color: '#818cf8', description: 'Consul / etcd / registry', tags: ['consul', 'etcd', 'zookeeper', 'mesh'] },
+  { id: 'gen-service-mesh', name: 'Service Mesh', category: 'general', kind: 'component', icon: 'Network', color: '#10b981', description: 'Istio / Linkerd / Envoy mesh', tags: ['mesh', 'istio', 'linkerd', 'envoy', 'mtls', 'sidecar'] },
   { id: 'gen-auth', name: 'Auth / OAuth / SSO', category: 'general', kind: 'component', icon: 'KeyRound', color: '#f59e0b', description: 'OAuth 2.0, OIDC & JWT', tags: ['auth', 'oauth', 'oidc', 'sso', 'jwt', 'login', 'security'] },
   { id: 'gen-iam', name: 'Identity & IAM', category: 'general', kind: 'component', icon: 'ShieldCheck', color: '#f43f5e', description: 'RBAC, policies & access', tags: ['iam', 'rbac', 'okta', 'auth0', 'security', 'identity'] },
   { id: 'gen-rate-limiter', name: 'Rate Limiter', category: 'general', kind: 'component', icon: 'Gauge', color: '#f97316', description: 'Token bucket / throttling', tags: ['throttle', 'quota', 'ddos', 'limit', 'gateway'] },
@@ -57,6 +60,7 @@ export const BUILTIN_SYMBOLS: SymbolDefinition[] = [
   { id: 'gen-admin', name: 'Admin Portal', category: 'general', kind: 'component', icon: 'LayoutDashboard', color: '#60a5fa', description: 'Internal ops dashboard', tags: ['admin', 'backoffice', 'internal', 'ui'] },
   { id: 'gen-nat-gw', name: 'NAT Gateway', category: 'general', kind: 'component', icon: 'ArrowLeftRight', color: '#0ea5e9', description: 'Outbound private egress', tags: ['nat', 'egress', 'network', 'vpc'] },
   { id: 'gen-vpn', name: 'VPN / Bastion Host', category: 'general', kind: 'component', icon: 'Lock', color: '#f59e0b', description: 'Secure private access', tags: ['vpn', 'ssh', 'bastion', 'tunnel', 'network'] },
+  { id: 'gen-analytics', name: 'Analytics', category: 'general', kind: 'component', icon: 'BarChart3', color: '#8b5cf6', description: 'BI, product & event analytics', tags: ['analytics', 'bi', 'reporting', 'insights', 'stats'] },
 
   // ================= DATABASES =================
   { id: 'db-sql', name: 'SQL Database', category: 'databases', kind: 'component', icon: 'Database', color: '#10b981', description: 'Relational database', tags: ['rdbms', 'relational', 'acid'] },
@@ -197,6 +201,25 @@ export const BUILTIN_SYMBOLS: SymbolDefinition[] = [
   { id: 'obs-tracing', name: 'Distributed Tracing', category: 'observability', kind: 'component', icon: 'Activity', color: '#38bdf8', description: 'OpenTelemetry / Jaeger / Tempo', tags: ['otel', 'jaeger', 'spans', 'traces'] },
   { id: 'obs-dashboard', name: 'Monitoring Dashboard', category: 'observability', kind: 'component', icon: 'LayoutDashboard', color: '#14b8a6', description: 'SLO & health overview', tags: ['datadog', 'slo', 'sli', 'health'] },
 
+  // ================= APPS, SOCIAL & E-COMMERCE =================
+  { id: 'app-cart', name: 'E-commerce Cart', category: 'apps', kind: 'component', icon: 'svg:cart', color: '#10b981', description: 'Shopping cart service', tags: ['ecommerce', 'shop', 'cart', 'basket', 'store'] },
+  { id: 'app-bag', name: 'Shopping Bag', category: 'apps', kind: 'component', icon: 'svg:shopping-bag', color: '#22c55e', description: 'Orders & items service', tags: ['ecommerce', 'order', 'bag', 'purchase', 'retail'] },
+  { id: 'app-storefront', name: 'Storefront', category: 'apps', kind: 'component', icon: 'svg:storefront', color: '#f59e0b', description: 'Online marketplace / shop', tags: ['ecommerce', 'store', 'marketplace', 'shopify', 'amazon'] },
+  { id: 'app-checkout', name: 'Checkout / Card', category: 'apps', kind: 'component', icon: 'svg:credit-card', color: '#10b981', description: 'Card & payment checkout', tags: ['ecommerce', 'checkout', 'payment', 'card', 'stripe'] },
+  { id: 'app-message', name: 'Message / Chat', category: 'apps', kind: 'component', icon: 'svg:chat-message', color: '#38bdf8', description: 'Direct chat / messaging', tags: ['message', 'chat', 'dm', 'sms', 'bubble', 'conversation'] },
+  { id: 'app-outlook', name: 'Outlook', category: 'apps', kind: 'component', icon: 'svg:outlook', color: '#0ea5e9', description: 'Microsoft email & mail client', tags: ['outlook', 'microsoft', 'email', 'mail', 'office365', 'exchange'] },
+  { id: 'app-teams', name: 'Microsoft Teams', category: 'apps', kind: 'component', icon: 'svg:teams', color: '#6366f1', description: 'Team chat & meetings app', tags: ['teams', 'microsoft', 'msteams', 'chat', 'meeting', 'collaboration'] },
+  { id: 'app-calendar', name: 'Calendar App', category: 'apps', kind: 'component', icon: 'svg:calendar-app', color: '#3b82f6', description: 'Events, invites & scheduling', tags: ['calendar', 'outlook', 'google calendar', 'schedule', 'meetings'] },
+  { id: 'app-video-call', name: 'Video Meeting', category: 'apps', kind: 'component', icon: 'svg:video-call', color: '#06b6d4', description: 'Zoom / Meet / Teams calls', tags: ['video', 'zoom', 'meet', 'call', 'conference', 'webrtc'] },
+  { id: 'app-slack', name: 'Slack', category: 'apps', kind: 'component', icon: 'svg:slack', color: '#e879f9', description: 'Workspace chat & webhooks', tags: ['slack', 'chat', 'bot', 'social', 'collaboration'] },
+  { id: 'app-whatsapp', name: 'WhatsApp', category: 'apps', kind: 'component', icon: 'svg:whatsapp', color: '#22c55e', description: 'WhatsApp Business / chat', tags: ['whatsapp', 'meta', 'social', 'chat', 'message'] },
+  { id: 'app-youtube', name: 'YouTube', category: 'apps', kind: 'component', icon: 'svg:youtube', color: '#ef4444', description: 'Video streaming platform', tags: ['youtube', 'social', 'video', 'media', 'streaming'] },
+  { id: 'app-instagram', name: 'Instagram', category: 'apps', kind: 'component', icon: 'svg:instagram', color: '#ec4899', description: 'Photo & reels social app', tags: ['instagram', 'meta', 'social', 'photo', 'reels'] },
+  { id: 'app-linkedin', name: 'LinkedIn', category: 'apps', kind: 'component', icon: 'svg:linkedin', color: '#3b82f6', description: 'Professional social network', tags: ['linkedin', 'social', 'network', 'profile', 'jobs'] },
+  { id: 'app-x', name: 'X / Twitter', category: 'apps', kind: 'component', icon: 'svg:x-social', color: '#94a3b8', description: 'Microblog & social feed', tags: ['x', 'twitter', 'social', 'feed', 'posts'] },
+  { id: 'app-facebook', name: 'Facebook', category: 'apps', kind: 'component', icon: 'svg:facebook', color: '#2563eb', description: 'Social network & graph', tags: ['facebook', 'meta', 'social', 'feed', 'network'] },
+  { id: 'app-discord', name: 'Discord', category: 'apps', kind: 'component', icon: 'svg:discord', color: '#818cf8', description: 'Community chat & bots', tags: ['discord', 'social', 'chat', 'community', 'voice'] },
+
   // ================= ARCHITECTURE BOUNDARIES =================
   { id: 'bnd-aws-vpc', name: 'AWS VPC', category: 'boundaries', kind: 'boundary', icon: 'svg:aws', color: '#f97316', defaultWidth: 480, defaultHeight: 300, borderStyle: 'dashed', isBoundary: true, description: 'Virtual Private Cloud boundary', tags: ['vpc', 'aws', 'network', 'container'] },
   { id: 'bnd-azure-rg', name: 'Azure Resource Group', category: 'boundaries', kind: 'boundary', icon: 'svg:azure', color: '#3b82f6', defaultWidth: 460, defaultHeight: 280, borderStyle: 'dashed', isBoundary: true, description: 'Logical Azure resource scope', tags: ['azure', 'resource group', 'container'] },
@@ -212,11 +235,18 @@ export const BUILTIN_SYMBOLS: SymbolDefinition[] = [
 
   // ================= GENERIC SHAPES =================
   { id: 'shape-rect', name: 'Rectangle', category: 'shapes', kind: 'shape', shape: 'rectangle', icon: 'Square', color: '#94a3b8', defaultWidth: 150, defaultHeight: 80, tags: ['box', 'shape'] },
-  { id: 'shape-circle', name: 'Circle', category: 'shapes', kind: 'shape', shape: 'circle', icon: 'Circle', color: '#94a3b8', defaultWidth: 110, defaultHeight: 110, tags: ['oval', 'ellipse', 'shape'] },
+  { id: 'shape-square', name: 'Square', category: 'shapes', kind: 'shape', shape: 'square', icon: 'Square', color: '#94a3b8', defaultWidth: 110, defaultHeight: 110, tags: ['box', 'quad', 'shape'] },
+  { id: 'shape-circle', name: 'Circle', category: 'shapes', kind: 'shape', shape: 'circle', icon: 'Circle', color: '#94a3b8', defaultWidth: 110, defaultHeight: 110, tags: ['round', 'shape'] },
+  { id: 'shape-ellipse', name: 'Ellipse', category: 'shapes', kind: 'shape', shape: 'ellipse', icon: 'Circle', color: '#94a3b8', defaultWidth: 156, defaultHeight: 92, tags: ['oval', 'ellipse', 'shape'] },
   { id: 'shape-diamond', name: 'Diamond', category: 'shapes', kind: 'shape', shape: 'diamond', icon: 'Diamond', color: '#f59e0b', defaultWidth: 120, defaultHeight: 110, tags: ['decision', 'branch', 'flowchart'] },
   { id: 'shape-cylinder', name: 'Cylinder', category: 'shapes', kind: 'shape', shape: 'cylinder', icon: 'Database', color: '#10b981', defaultWidth: 120, defaultHeight: 100, tags: ['db', 'storage', 'shape'] },
   { id: 'shape-cloud', name: 'Cloud', category: 'shapes', kind: 'shape', shape: 'cloud', icon: 'Cloud', color: '#38bdf8', defaultWidth: 150, defaultHeight: 100, tags: ['internet', 'network', 'shape'] },
   { id: 'shape-arrow', name: 'Arrow', category: 'shapes', kind: 'shape', shape: 'arrow', icon: 'ArrowRight', color: '#60a5fa', defaultWidth: 140, defaultHeight: 56, tags: ['direction', 'block arrow'] },
+  { id: 'shape-user', name: 'User Icon', category: 'shapes', kind: 'shape', shape: 'user', icon: 'User', color: '#38bdf8', defaultWidth: 88, defaultHeight: 108, tags: ['user', 'actor', 'person', 'icon', 'shape'] },
+  { id: 'shape-mobile', name: 'Mobile Icon', category: 'shapes', kind: 'shape', shape: 'mobile', icon: 'Smartphone', color: '#38bdf8', defaultWidth: 80, defaultHeight: 112, tags: ['mobile', 'phone', 'ios', 'android', 'icon', 'shape'] },
+  { id: 'shape-browser', name: 'Web Browser', category: 'shapes', kind: 'shape', shape: 'browser', icon: 'Globe', color: '#38bdf8', defaultWidth: 124, defaultHeight: 102, tags: ['web', 'browser', 'client', 'chrome', 'window', 'icon', 'shape'] },
+  { id: 'shape-cart', name: 'Cart Icon', category: 'shapes', kind: 'shape', shape: 'cart', icon: 'svg:cart', color: '#10b981', defaultWidth: 96, defaultHeight: 98, tags: ['cart', 'ecommerce', 'shop', 'icon', 'shape'] },
+  { id: 'shape-message', name: 'Message Icon', category: 'shapes', kind: 'shape', shape: 'message', icon: 'svg:chat-message', color: '#38bdf8', defaultWidth: 104, defaultHeight: 96, tags: ['message', 'chat', 'sms', 'bubble', 'icon', 'shape'] },
   { id: 'shape-container', name: 'Container', category: 'shapes', kind: 'boundary', icon: 'Box', color: '#64748b', defaultWidth: 320, defaultHeight: 210, borderStyle: 'solid', isBoundary: true, description: 'Generic box container', tags: ['frame', 'section'] },
   { id: 'shape-group', name: 'Group', category: 'shapes', kind: 'boundary', icon: 'Boxes', color: '#6366f1', defaultWidth: 320, defaultHeight: 210, borderStyle: 'dashed', isBoundary: true, description: 'Logical group box', tags: ['group', 'wrapper'] },
   { id: 'shape-boundary', name: 'Boundary', category: 'shapes', kind: 'boundary', icon: 'Layers', color: '#475569', defaultWidth: 340, defaultHeight: 220, borderStyle: 'dotted', isBoundary: true, description: 'System boundary', tags: ['trust', 'zone', 'border'] },

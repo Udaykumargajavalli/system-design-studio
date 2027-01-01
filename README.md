@@ -5,7 +5,7 @@ A locally hosted, interactive system design editor built for software engineerin
 - **No login, no cloud, no subscriptions** — everything persists locally in your browser via IndexedDB.
 - **Blank canvas workflow** — start from scratch with no clutter or forced templates.
 - **Animated data flow engine** — smooth moving data packets, animated dashed arrows, directional/bidirectional flow, straight/curved/orthogonal connectors, labels, and per-edge or global speed/pause controls.
-- **Comprehensive symbol library** — 179 categorized symbols across general infrastructure, databases, caching, messaging/streaming, AWS, Azure, GCP, DevOps, ML, GenAI/RAG, observability, boundaries, and generic shapes, plus custom icon upload.
+- **Comprehensive symbol library** — 206 categorized symbols across general infrastructure, databases, caching, messaging/streaming, AWS, Azure, GCP, DevOps, ML, GenAI/RAG, observability, apps/social/e-commerce, boundaries, and generic shapes, plus custom icon upload.
 
 ---
 
@@ -100,7 +100,7 @@ src/
 ├── panels/         # LeftSidebar (symbol library), RightSidebar (properties inspector)
 ├── persistence/    # IndexedDB wrapper with localStorage fallback
 ├── store/          # Zustand store with undo/redo history & clipboard
-├── symbols/        # Extensible 179-symbol catalog & locally bundled SVG icons
+├── symbols/        # Extensible 206-symbol catalog & locally bundled SVG icons
 ├── toolbar/        # TopToolbar, ProjectsModal, CustomSymbolModal, ShortcutsModal
 ├── types/          # TypeScript definitions
 └── utils/          # Color helpers & ID generation

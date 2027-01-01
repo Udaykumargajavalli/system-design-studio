@@ -445,12 +445,163 @@ function renderCustomSvg(key: string, size: number, color: string): React.ReactN
         </svg>
       );
 
-    case 'svg:bigquery':
+    case 'bigquery':
       return (
         <svg {...props}>
           <circle cx="10.8" cy="10.8" r="6.2" stroke={color} strokeWidth="1.7" />
           <path d="M15.4 15.4L20 20" stroke={color} strokeWidth="2.1" strokeLinecap="round" />
           <path d="M8.3 12.5V10.5M10.8 12.5V8.5M13.3 12.5V9.8" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'svg:cart':
+      return (
+        <svg {...props}>
+          <path d="M3 4.5H5.6L7.6 14.5H17.6L19.6 7.5H6.3" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="9.2" cy="18.6" r="1.5" stroke={color} strokeWidth="1.6" />
+          <circle cx="16.6" cy="18.6" r="1.5" stroke={color} strokeWidth="1.6" />
+        </svg>
+      );
+
+    case 'svg:shopping-bag':
+      return (
+        <svg {...props}>
+          <path d="M5.5 8H18.5L17.4 19.5C17.3 20.1 16.8 20.5 16.2 20.5H7.8C7.2 20.5 6.7 20.1 6.6 19.5L5.5 8Z" stroke={color} strokeWidth="1.7" strokeLinejoin="round" />
+          <path d="M8.8 8V6.2C8.8 4.4 10.2 3 12 3C13.8 3 15.2 4.4 15.2 6.2V8" stroke={color} strokeWidth="1.7" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'svg:storefront':
+      return (
+        <svg {...props}>
+          <path d="M4 9.5L5.5 4.5H18.5L20 9.5" stroke={color} strokeWidth="1.7" strokeLinejoin="round" />
+          <path d="M4 9.5C4 11 5.2 12 6.7 12C8.1 12 9.3 11 9.3 9.5C9.3 11 10.5 12 12 12C13.5 12 14.7 11 14.7 9.5C14.7 11 15.9 12 17.3 12C18.8 12 20 11 20 9.5" stroke={color} strokeWidth="1.5" />
+          <path d="M5.5 12V19.5H18.5V12" stroke={color} strokeWidth="1.7" strokeLinejoin="round" />
+          <rect x="9.8" y="14.5" width="4.4" height="5" stroke={color} strokeWidth="1.4" />
+        </svg>
+      );
+
+    case 'svg:credit-card':
+      return (
+        <svg {...props}>
+          <rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke={color} strokeWidth="1.7" />
+          <path d="M3 10H21" stroke={color} strokeWidth="1.7" />
+          <path d="M6.5 14.8H11" stroke={color} strokeWidth="1.7" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'svg:chat-message':
+      return (
+        <svg {...props}>
+          <path d="M4.5 5.5H19.5C20.3 5.5 21 6.2 21 7V15.5C21 16.3 20.3 17 19.5 17H9.5L5 20.5V17H4.5C3.7 17 3 16.3 3 15.5V7C3 6.2 3.7 5.5 4.5 5.5Z" stroke={color} strokeWidth="1.7" strokeLinejoin="round" />
+          <circle cx="8.5" cy="11.2" r="1.1" fill={color} />
+          <circle cx="12" cy="11.2" r="1.1" fill={color} />
+          <circle cx="15.5" cy="11.2" r="1.1" fill={color} />
+        </svg>
+      );
+
+    case 'svg:outlook':
+      return (
+        <svg {...props}>
+          <rect x="9.5" y="5.5" width="11" height="13" rx="2" stroke={color} strokeWidth="1.6" />
+          <path d="M10 7L15 11.8L20 7" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
+          <rect x="3.5" y="7" width="8.5" height="10" rx="1.8" fill={color} fillOpacity="0.2" stroke={color} strokeWidth="1.6" />
+          <circle cx="7.75" cy="12" r="2.2" stroke={color} strokeWidth="1.5" />
+        </svg>
+      );
+
+    case 'svg:teams':
+      return (
+        <svg {...props}>
+          <circle cx="15.2" cy="7.2" r="2.4" stroke={color} strokeWidth="1.5" />
+          <path d="M12.5 11.2H18.5C19.3 11.2 20 11.9 20 12.7V16.2C20 17.5 18.9 18.6 17.6 18.6H12.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+          <rect x="3.5" y="7" width="9" height="10" rx="1.8" fill={color} fillOpacity="0.2" stroke={color} strokeWidth="1.6" />
+          <path d="M5.9 9.8H10.1M8 9.8V14.4" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'svg:slack':
+      return (
+        <svg {...props}>
+          <path d="M8.5 4.5V19.5M15.5 4.5V19.5M4.5 9H19.5M4.5 15H19.5" stroke={color} strokeWidth="1.9" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'svg:whatsapp':
+      return (
+        <svg {...props}>
+          <path d="M12 3.5C7.3 3.5 3.5 7.2 3.5 11.8C3.5 13.4 4 15 4.8 16.3L3.7 20.5L8 19.4C9.2 20 10.6 20.3 12 20.3C16.7 20.3 20.5 16.5 20.5 11.9C20.5 7.2 16.7 3.5 12 3.5Z" stroke={color} strokeWidth="1.7" strokeLinejoin="round" />
+          <path d="M9.3 8.8C9.8 11.4 12.1 13.8 14.8 14.4L15.7 13.1L14.2 12.2L13.2 13C12 12.4 11.1 11.5 10.6 10.3L11.4 9.3L10.5 7.8L9.3 8.8Z" stroke={color} strokeWidth="1.3" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case 'svg:youtube':
+      return (
+        <svg {...props}>
+          <rect x="3" y="6" width="18" height="12" rx="3.8" stroke={color} strokeWidth="1.7" />
+          <polygon points="10.2,9.2 15.6,12 10.2,14.8" fill={color} />
+        </svg>
+      );
+
+    case 'svg:instagram':
+      return (
+        <svg {...props}>
+          <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke={color} strokeWidth="1.7" />
+          <circle cx="12" cy="12" r="4" stroke={color} strokeWidth="1.7" />
+          <circle cx="16.8" cy="7.2" r="1.1" fill={color} />
+        </svg>
+      );
+
+    case 'svg:linkedin':
+      return (
+        <svg {...props}>
+          <rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke={color} strokeWidth="1.7" />
+          <circle cx="8" cy="8.2" r="1.1" fill={color} />
+          <path d="M8 10.8V16.5M11.8 16.5V10.8M11.8 12.8C11.8 11.5 12.8 10.6 14 10.6C15.4 10.6 16.2 11.6 16.2 13.1V16.5" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'svg:x-social':
+      return (
+        <svg {...props}>
+          <path d="M4.5 4.5L19.5 19.5M19.5 4.5L4.5 19.5" stroke={color} strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M4.5 4.5H8L19.5 19.5H16L4.5 4.5Z" fill={color} fillOpacity="0.16" />
+        </svg>
+      );
+
+    case 'svg:facebook':
+      return (
+        <svg {...props}>
+          <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" stroke={color} strokeWidth="1.7" />
+          <path d="M13.2 20.5V12.8H15.8L16.2 10H13.2V8.6C13.2 7.8 13.6 7.3 14.7 7.3H16.2V5C15.5 4.9 14.7 4.8 13.9 4.8C11.8 4.8 10.4 6.1 10.4 8.4V10H8V12.8H10.4V20.5" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case 'svg:discord':
+      return (
+        <svg {...props}>
+          <path d="M7.5 6.5C9.5 5.7 14.5 5.7 16.5 6.5L19.2 15.5C17.8 17 16.1 17.8 14.5 18L13.5 16.2M10.5 16.2L9.5 18C7.9 17.8 6.2 17 4.8 15.5L7.5 6.5Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" />
+          <circle cx="9.5" cy="12.2" r="1.2" fill={color} />
+          <circle cx="14.5" cy="12.2" r="1.2" fill={color} />
+          <path d="M9.5 15.5C10.8 16.3 13.2 16.3 14.5 15.5" stroke={color} strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'svg:calendar-app':
+      return (
+        <svg {...props}>
+          <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke={color} strokeWidth="1.7" />
+          <path d="M3.5 9.8H20.5M8 3.5V6.5M16 3.5V6.5" stroke={color} strokeWidth="1.7" strokeLinecap="round" />
+          <rect x="7.5" y="12.8" width="3" height="2.8" rx="0.5" fill={color} />
+          <rect x="13.5" y="12.8" width="3" height="2.8" rx="0.5" fill={color} opacity="0.55" />
+        </svg>
+      );
+
+    case 'svg:video-call':
+      return (
+        <svg {...props}>
+          <rect x="3" y="6.5" width="13" height="11" rx="2.5" stroke={color} strokeWidth="1.7" />
+          <path d="M16 10.5L21 7.5V16.5L16 13.5V10.5Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" />
         </svg>
       );
 
@@ -486,6 +637,23 @@ export const CUSTOM_SVG_KEYS = [
   'svg:lambda',
   'svg:bucket',
   'svg:bigquery',
+  'svg:cart',
+  'svg:shopping-bag',
+  'svg:storefront',
+  'svg:credit-card',
+  'svg:chat-message',
+  'svg:outlook',
+  'svg:teams',
+  'svg:slack',
+  'svg:whatsapp',
+  'svg:youtube',
+  'svg:instagram',
+  'svg:linkedin',
+  'svg:x-social',
+  'svg:facebook',
+  'svg:discord',
+  'svg:calendar-app',
+  'svg:video-call',
 ];
 
 interface SymbolIconProps {

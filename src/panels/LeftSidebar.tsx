@@ -44,8 +44,9 @@ export const LeftSidebar: React.FC = () => {
     ml: true,
     genai: true,
     observability: false,
+    apps: true,
     boundaries: true,
-    shapes: false,
+    shapes: true,
   });
 
   const allSymbols = useMemo(() => getAllSymbols(customSymbols), [customSymbols]);

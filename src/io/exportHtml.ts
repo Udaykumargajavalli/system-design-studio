@@ -182,8 +182,22 @@ function renderShapeBackgroundSvg(
   const stroke = hexToRgba(accent, 0.88);
   const dashAttr = strokeDash ? ` stroke-dasharray="${strokeDash}"` : '';
   switch (shape) {
+    case 'square':
+      return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="shape-svg"><rect x="2" y="2" width="96" height="96" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr} /></svg>`;
     case 'circle':
       return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="shape-svg"><ellipse cx="50" cy="50" rx="48" ry="48" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr} /></svg>`;
+    case 'ellipse':
+      return `<svg viewBox="0 0 120 76" preserveAspectRatio="none" class="shape-svg"><ellipse cx="60" cy="38" rx="57" ry="35" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr} /></svg>`;
+    case 'user':
+      return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMin meet" class="shape-svg" style="padding:4px;"><circle cx="50" cy="24" r="16" fill="${fill}" stroke="${stroke}" stroke-width="${(strokeWidth * 1.4).toFixed(1)}"${dashAttr} /><path d="M18 76 C18 54 32 45 50 45 C68 45 82 54 82 76 Z" fill="${fill}" stroke="${stroke}" stroke-width="${(strokeWidth * 1.4).toFixed(1)}"${dashAttr} stroke-linejoin="round" /></svg>`;
+    case 'mobile':
+      return `<svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMin meet" class="shape-svg" style="padding:4px;"><rect x="18" y="4" width="44" height="72" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${(strokeWidth * 1.4).toFixed(1)}"${dashAttr} /><line x1="33" y1="11" x2="47" y2="11" stroke="${stroke}" stroke-width="${(strokeWidth * 1.2).toFixed(1)}" stroke-linecap="round" /><rect x="23" y="16" width="34" height="48" rx="2" fill="none" stroke="${stroke}" stroke-width="${(strokeWidth * 0.9).toFixed(1)}" opacity="0.55" /><circle cx="40" cy="70" r="2.2" fill="${stroke}" /></svg>`;
+    case 'browser':
+      return `<svg viewBox="0 0 120 96" preserveAspectRatio="xMidYMin meet" class="shape-svg" style="padding:4px;"><rect x="6" y="4" width="108" height="68" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${(strokeWidth * 1.4).toFixed(1)}"${dashAttr} /><line x1="6" y1="20" x2="114" y2="20" stroke="${stroke}" stroke-width="${(strokeWidth * 1.2).toFixed(1)}" /><circle cx="17" cy="12" r="2.4" fill="${stroke}" opacity="0.85" /><circle cx="26" cy="12" r="2.4" fill="${stroke}" opacity="0.65" /><circle cx="35" cy="12" r="2.4" fill="${stroke}" opacity="0.45" /><rect x="44" y="8.5" width="60" height="7" rx="3.5" fill="none" stroke="${stroke}" stroke-width="${(strokeWidth * 0.85).toFixed(1)}" opacity="0.65" /><line x1="18" y1="34" x2="66" y2="34" stroke="${stroke}" stroke-width="${(strokeWidth * 1.1).toFixed(1)}" stroke-linecap="round" opacity="0.5" /><line x1="18" y1="45" x2="102" y2="45" stroke="${stroke}" stroke-width="${(strokeWidth * 0.95).toFixed(1)}" stroke-linecap="round" opacity="0.35" /><line x1="18" y1="55" x2="88" y2="55" stroke="${stroke}" stroke-width="${(strokeWidth * 0.95).toFixed(1)}" stroke-linecap="round" opacity="0.35" /></svg>`;
+    case 'cart':
+      return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMin meet" class="shape-svg" style="padding:4px;"><path d="M12 16 H23 L31 58 H74 L83 28 H26" fill="${fill}" stroke="${stroke}" stroke-width="${(strokeWidth * 1.6).toFixed(1)}"${dashAttr} stroke-linecap="round" stroke-linejoin="round" /><circle cx="38" cy="70" r="6" fill="${fill}" stroke="${stroke}" stroke-width="${(strokeWidth * 1.5).toFixed(1)}" /><circle cx="69" cy="70" r="6" fill="${fill}" stroke="${stroke}" stroke-width="${(strokeWidth * 1.5).toFixed(1)}" /></svg>`;
+    case 'message':
+      return `<svg viewBox="0 0 110 100" preserveAspectRatio="xMidYMin meet" class="shape-svg" style="padding:4px;"><path d="M14 14 H96 A8 8 0 0 1 104 22 V56 A8 8 0 0 1 96 64 H44 L24 79 V64 H14 A8 8 0 0 1 6 56 V22 A8 8 0 0 1 14 14 Z" fill="${fill}" stroke="${stroke}" stroke-width="${(strokeWidth * 1.5).toFixed(1)}"${dashAttr} stroke-linejoin="round" /><circle cx="38" cy="39" r="4.5" fill="${stroke}" /><circle cx="55" cy="39" r="4.5" fill="${stroke}" /><circle cx="72" cy="39" r="4.5" fill="${stroke}" /></svg>`;
     case 'diamond':
       return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="shape-svg"><polygon points="50,2 98,50 50,98 2,50" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr} stroke-linejoin="round" /></svg>`;
     case 'cylinder':
@@ -327,8 +341,14 @@ export function exportDiagramAsAnimatedHTML(
           ? '2 3'
           : undefined;
       const sw = d.borderStyle === 'none' ? 0 : d.borderWidth ?? 1.8;
+      const isIconShape =
+        d.shape === 'user' ||
+        d.shape === 'mobile' ||
+        d.shape === 'browser' ||
+        d.shape === 'cart' ||
+        d.shape === 'message';
       foregroundNodeHtml.push(
-        `<div class="arch-shape" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;opacity:${opacity};">
+        `<div class="arch-shape${isIconShape ? ' is-user-shape' : ''}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;opacity:${opacity};">
           ${renderShapeBackgroundSvg(d.shape ?? 'rectangle', accent, fill, dash, sw, isDark)}
           <span class="shape-label" style="font-size:${d.fontSize ?? 12.5}px;">${escapeHtml(d.label)}</span>
         </div>`
@@ -576,6 +596,9 @@ export function exportDiagramAsAnimatedHTML(
     }
     .arch-shape {
       position: absolute; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 10px;
+    }
+    .arch-shape.is-user-shape {
+      align-items: flex-end; padding: 4px 4px 6px;
     }
     .shape-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .shape-label { position: relative; z-index: 1; font-weight: 600; text-align: center; }
